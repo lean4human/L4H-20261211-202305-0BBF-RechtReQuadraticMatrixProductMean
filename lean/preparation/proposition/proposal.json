@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The number of matrices $n$ and their common dimension $d$ are arbitrary positive integers. The product length $k$ satisfies $0\\le k\\le n$. The matrices $A_1,\\ldots,A_n\\in\\mathbb R^{d\\times d}$ are real symmetric and positive semidefinite.",
+      "id": "matrix-family-and-length",
+      "lean_fragment": "    ∀ (n d k : ℕ) (A : Fin n → Matrix (Fin d) (Fin d) ℝ),\n      0 < n → 0 < d → k ≤ n →\n      (∀ j, (A j).PosSemidef) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $[n]=\\{1,\\ldots,n\\}$ and let $\\mathcal D_{n,k}$ be the ordered tuples in $[n]^k$ with pairwise distinct indices.",
+      "id": "ordered-sampling-spaces",
+      "lean_fragment": "      let tuples : Finset (Fin k → Fin n) := Finset.univ\n      let distinctTuples := tuples.filter (fun i => Function.Injective i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P(\\mathbf i)=A_{i_k}\\cdots A_{i_1}$ for an ordered sample $\\mathbf i=(i_1,\\ldots,i_k)$. Does the operator norm of the average of $P(\\mathbf i)^{\\mathsf T}P(\\mathbf i)$ without replacement always stay at or below the corresponding norm with replacement?",
+      "id": "ordered-product-and-transpose",
+      "lean_fragment": "      let squaredProduct (i : Fin k → Fin n) : Matrix (Fin d) (Fin d) ℝ :=\n        let product := (List.ofFn (fun j => A (i j))).reverse.prod\n        product.transpose * product",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\left\\|\\frac{(n-k)!}{n!}\\sum_{\\mathbf i\\in\\mathcal D_{n,k}}P(\\mathbf i)^{\\mathsf T}P(\\mathbf i)\\right\\|_{\\mathrm{op}}\n\\le\n\\left\\|\\frac{1}{n^k}\\sum_{\\mathbf i\\in[n]^k}P(\\mathbf i)^{\\mathsf T}P(\\mathbf i)\\right\\|_{\\mathrm{op}}.\n$$",
+      "id": "uniform-average-weights",
+      "lean_fragment": "      let withoutReplacement :=\n        (((n - k).factorial : ℝ) / (n.factorial : ℝ)) • distinctTuples.sum squaredProduct\n      let withReplacement :=\n        (((n : ℝ) ^ k)⁻¹) • tuples.sum squaredProduct",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The norm $\\|\\cdot\\|_{\\mathrm{op}}$ is induced by the Euclidean vector norm.",
+      "id": "operator-norm",
+      "lean_fragment": "open scoped Matrix.Norms.L2Operator",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\left\\|\\frac{(n-k)!}{n!}\\sum_{\\mathbf i\\in\\mathcal D_{n,k}}P(\\mathbf i)^{\\mathsf T}P(\\mathbf i)\\right\\|_{\\mathrm{op}}\n\\le\n\\left\\|\\frac{1}{n^k}\\sum_{\\mathbf i\\in[n]^k}P(\\mathbf i)^{\\mathsf T}P(\\mathbf i)\\right\\|_{\\mathrm{op}}.\n$$",
+      "id": "comparison-direction",
+      "lean_fragment": "      let withoutReplacement :=\n        (((n - k).factorial : ℝ) / (n.factorial : ℝ)) • distinctTuples.sum squaredProduct\n      let withReplacement :=\n        (((n : ℝ) ^ k)⁻¹) • tuples.sum squaredProduct\n      ‖withoutReplacement‖ ≤ ‖withReplacement‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k=0$ the single empty tuple has product $I_d$.",
+      "id": "empty-sample",
+      "lean_fragment": "      let tuples : Finset (Fin k → Fin n) := Finset.univ\n      let distinctTuples := tuples.filter (fun i => Function.Injective i)\n      let squaredProduct (i : Fin k → Fin n) : Matrix (Fin d) (Fin d) ℝ :=\n        let product := (List.ofFn (fun j => A (i j))).reverse.prod\n        product.transpose * product\n      let withoutReplacement :=\n        (((n - k).factorial : ℝ) / (n.factorial : ℝ)) • distinctTuples.sum squaredProduct\n      let withReplacement :=\n        (((n : ℝ) ^ k)⁻¹) • tuples.sum squaredProduct",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-17c7fd030dd3892cdd050b56ef03aef924b0d303",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition expresses the two uniform averages using finite functions for all ordered samples and injective functions for the samples without replacement. It uses the Euclidean operator norm to compare the averaged quadratic products in the direction stated by the conjecture.",
+      "credit": "Benjamin Recht and Christopher Ré proposed the quadratic comparison in the first arXiv version in February 2012. They proved the two matrix case and the commuting case. Zehua Lai and Lek-Heng Lim later refuted the first inequality of the same conjecture, which concerns the mean of the ordered products themselves.",
+      "motivation": "The paper compares sampling rules for incremental least squares and randomized Kaczmarz iterations. For each sample, multiply its ordered product on the left by its transpose. The Euclidean operator norm of the average of these quadratic products equals the maximum expected squared output norm over unit input vectors.",
+      "statement": "Let $P(\\mathbf i)=A_{i_k}\\cdots A_{i_1}$ for an ordered sample $\\mathbf i=(i_1,\\ldots,i_k)$. Does the operator norm of the average of $P(\\mathbf i)^{\\mathsf T}P(\\mathbf i)$ without replacement always stay at or below the corresponding norm with replacement?\n\n$$\n\\left\\|\\frac{(n-k)!}{n!}\\sum_{\\mathbf i\\in\\mathcal D_{n,k}}P(\\mathbf i)^{\\mathsf T}P(\\mathbf i)\\right\\|_{\\mathrm{op}}\n\\le\n\\left\\|\\frac{1}{n^k}\\sum_{\\mathbf i\\in[n]^k}P(\\mathbf i)^{\\mathsf T}P(\\mathbf i)\\right\\|_{\\mathrm{op}}.\n$$",
+      "title": "Recht–Ré noncommutative arithmetic–geometric mean conjecture for quadratic matrix products"
+    },
+    "zh": {
+      "contribution": "Lean 命题以有限函数枚举所有有序样本，再筛出单射表示无放回样本。分别取两种样本的二次矩阵乘积的均匀平均值后，按原猜想的方向比较欧氏算子范数。",
+      "credit": "Benjamin Recht 和 Christopher Ré 在二〇一二年二月的 arXiv 第一版中提出二次乘积比较，证明了两个矩阵的情形和矩阵相互可交换的情形。Zehua Lai 和 Lek-Heng Lim 后来否证同一猜想的第一式，第一式直接平均有序乘积。",
+      "motivation": "原论文比较增量最小二乘迭代与随机卡茨马兹迭代的两种抽样规则。对每个样本的有序矩阵乘积，用其转置在左侧相乘。所得二次乘积先取平均，再取欧氏算子范数，即单位输入向量所能达到的最大期望平方输出范数。",
+      "statement": "对有序样本 $\\mathbf i=(i_1,\\ldots,i_k)$，令 $P(\\mathbf i)=A_{i_k}\\cdots A_{i_1}$。无放回抽样所得 $P(\\mathbf i)^{\\mathsf T}P(\\mathbf i)$ 的平均值，其算子范数是否总是小于或等于有放回抽样所得平均值的算子范数？\n\n$$\n\\left\\|\\frac{(n-k)!}{n!}\\sum_{\\mathbf i\\in\\mathcal D_{n,k}}P(\\mathbf i)^{\\mathsf T}P(\\mathbf i)\\right\\|_{\\mathrm{op}}\n\\le\n\\left\\|\\frac{1}{n^k}\\sum_{\\mathbf i\\in[n]^k}P(\\mathbf i)^{\\mathsf T}P(\\mathbf i)\\right\\|_{\\mathrm{op}}.\n$$",
+      "title": "二次矩阵乘积的 Recht–Ré 非交换算术–几何平均猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-202305-0BBF-RechtReQuadraticMatrixProductMean",
+  "review_scope": {
+    "boundary_cases": "The empty sample contributes the identity to both averages. A single draw gives identical averages. At full length, the injective functions are exactly the permutations and the numerator factorial is the factorial of zero.",
+    "correspondence": {
+      "conclusion": "The Euclidean operator norm of the matrix average over distinct ordered samples is at most the Euclidean operator norm of the matrix average over all ordered samples.",
+      "correspondence": "The reversed product of the enumerated list implements the paper’s action order. The injective filter, factorial ratio and reciprocal power implement the two averages, and the local norm scope selects the Euclidean operator norm.",
+      "definitions": "The factor indexed by the first sample entry acts first on a vector. Each sample contributes the transpose of the ordered product times the product. Both sums average uniformly over the ordered sample spaces described on page six.",
+      "hypotheses": "The family consists of real symmetric positive semidefinite square matrices of one common positive size. The positive family size and common matrix size are independent, and the natural sample length is at most the family size.",
+      "reviewer": "site-review-lvKXJMcUhvx92FDi74D6ACKxZTfRcr5UEfjCbJ5u5kM",
+      "scope": "The second displayed inequality is independently stated within the original conjecture. The first inequality and the later stronger bound on the average of squared norms are separately identifiable assertions in the same paper.",
+      "source_statement": "The first arXiv version of Beneath the Valley of the Noncommutative Arithmetic Geometric Mean Inequality states the quadratic comparison as the second assertion of Conjecture Three point One on page six."
+    },
+    "dependencies": "The target imports Mathlib for finite lists and sums, factorials, real matrices, transpose, positive semidefiniteness and the scoped Euclidean operator norm.",
+    "domains": "A finite family is a function from the finite index type of the chosen family size to real square matrices of the separately chosen dimension. Ordered samples are functions on the finite set of sample positions.",
+    "nonvacuity": "Positive sizes admit identity and zero matrix families, and the length bound guarantees an injection into the family index set. The universal input also admits noncommuting positive semidefinite families.",
+    "preparer": "site-publication-17c7fd030dd3892cdd050b56ef03aef924b0d303",
+    "reviewer": "site-review-lvKXJMcUhvx92FDi74D6ACKxZTfRcr5UEfjCbJ5u5kM",
+    "source_sha256": "9607f1a818238996863833b587e05206f7d7cbb8b52f18abc184043cdb48654a",
+    "target_digest": "6af8b21b643294161671a0fd6489bee194c14f1dc2994f72642af3e4d7bc087b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benjamin Recht",
+      "Christopher Ré"
+    ],
+    "locator": "First arXiv version, page six, Conjecture Three dot One, Equation Three dot Two. Ordered sampling conventions are on page six and multiplication order is specified in Section Two, subsection Two, on page four.",
+    "path": "README.md",
+    "prior_credit": "Benjamin Recht and Christopher Ré proposed this inequality and proved the two-matrix case in Proposition Three dot Two and the commuting case in Section Three, subsection Two.",
+    "revision": "17c7fd030dd3892cdd050b56ef03aef924b0d303",
+    "sha256": "9607f1a818238996863833b587e05206f7d7cbb8b52f18abc184043cdb48654a"
+  },
+  "source_digest": "9607f1a818238996863833b587e05206f7d7cbb8b52f18abc184043cdb48654a",
+  "sources": {
+    "README.md": {
+      "sha256": "9607f1a818238996863833b587e05206f7d7cbb8b52f18abc184043cdb48654a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix.Norms.L2Operator\n\n/-- Recht and Ré, Conjecture 3.1, equation (3.2), in arXiv:1202.4184v1. -/\nnoncomputable def wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (n d k : ℕ) (A : Fin n → Matrix (Fin d) (Fin d) ℝ),\n      0 < n → 0 < d → k ≤ n →\n      (∀ j, (A j).PosSemidef) →\n      let tuples : Finset (Fin k → Fin n) := Finset.univ\n      let distinctTuples := tuples.filter (fun i => Function.Injective i)\n      let squaredProduct (i : Fin k → Fin n) : Matrix (Fin d) (Fin d) ℝ :=\n        let product := (List.ofFn (fun j => A (i j))).reverse.prod\n        product.transpose * product\n      let withoutReplacement :=\n        (((n - k).factorial : ℝ) / (n.factorial : ℝ)) • distinctTuples.sum squaredProduct\n      let withReplacement :=\n        (((n : ℝ) ^ k)⁻¹) • tuples.sum squaredProduct\n      ‖withoutReplacement‖ ≤ ‖withReplacement‖\n",
+    "state": "preparing",
+    "target_digest": "6af8b21b643294161671a0fd6489bee194c14f1dc2994f72642af3e4d7bc087b"
+  },
+  "target_id": "proposition"
+}
