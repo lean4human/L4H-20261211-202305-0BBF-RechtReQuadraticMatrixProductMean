@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-202305-0BBF-RechtReQuadraticMatrixProductMean",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $P(\\mathbf i)=A_{i_k}\\cdots A_{i_1}$ for an ordered sample $\\mathbf i=(i_1,\\ldots,i_k)$. Does the operator norm of the average of $P(\\mathbf i)^{\\mathsf T}P(\\mathbf i)$ without replacement always stay at or below the corresponding norm with replacement?\n\n$$\n\\left\\|\\frac{(n-k)!}{n!}\\sum_{\\mathbf i\\in\\mathcal D_{n,k}}P(\\mathbf i)^{\\mathsf T}P(\\mathbf i)\\right\\|_{\\mathrm{op}}\n\\le\n\\left\\|\\frac{1}{n^k}\\sum_{\\mathbf i\\in[n]^k}P(\\mathbf i)^{\\mathsf T}P(\\mathbf i)\\right\\|_{\\mathrm{op}}.\n$$",
+          "title": "Recht–Ré noncommutative arithmetic–geometric mean conjecture for quadratic matrix products",
+          "value": "The norm of each averaged quadratic product is the largest expected squared Euclidean norm of the ordered product applied to a unit vector. This compares the worst-case squared error from the two sampling rules in the matrix iterations that motivated the conjecture."
+        },
+        "zh": {
+          "statement": "对有序样本 $\\mathbf i=(i_1,\\ldots,i_k)$，令 $P(\\mathbf i)=A_{i_k}\\cdots A_{i_1}$。无放回抽样所得 $P(\\mathbf i)^{\\mathsf T}P(\\mathbf i)$ 的平均值，其算子范数是否总是小于或等于有放回抽样所得平均值的算子范数？\n\n$$\n\\left\\|\\frac{(n-k)!}{n!}\\sum_{\\mathbf i\\in\\mathcal D_{n,k}}P(\\mathbf i)^{\\mathsf T}P(\\mathbf i)\\right\\|_{\\mathrm{op}}\n\\le\n\\left\\|\\frac{1}{n^k}\\sum_{\\mathbf i\\in[n]^k}P(\\mathbf i)^{\\mathsf T}P(\\mathbf i)\\right\\|_{\\mathrm{op}}.\n$$",
+          "title": "二次矩阵乘积的 Recht–Ré 非交换算术–几何平均猜想",
+          "value": "两种二次乘积平均值的算子范数，分别等于有序乘积作用于单位向量后所得平方欧氏范数的最大期望值。这一比较对应论文所研究的矩阵迭代在两种抽样规则下的最坏情形平方误差。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Benjamin Recht",
+          "Christopher Ré"
+        ],
+        "locator": "First arXiv version, page six, Conjecture Three dot One, Equation Three dot Two. Ordered sampling conventions are on page six and multiplication order is specified in Section Two, subsection Two, on page four.",
+        "path": "README.md",
+        "prior_credit": "Benjamin Recht and Christopher Ré proposed this inequality and proved the two-matrix case in Proposition Three dot Two and the commuting case in Section Three, subsection Two.",
+        "revision": "17c7fd030dd3892cdd050b56ef03aef924b0d303",
+        "sha256": "9607f1a818238996863833b587e05206f7d7cbb8b52f18abc184043cdb48654a"
+      },
+      "state": "preparing",
+      "target_digest": "6af8b21b643294161671a0fd6489bee194c14f1dc2994f72642af3e4d7bc087b"
+    }
+  }
 }
