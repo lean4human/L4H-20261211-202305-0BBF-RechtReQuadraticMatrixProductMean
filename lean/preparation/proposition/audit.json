@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A zero sample length is permitted by the manuscript and Lean. A single matrix or a family of scalar matrices is also within scope.",
+      "clause": "matrix-family-and-length",
+      "conclusion": "For every family satisfying these premises, the target asks for the second norm comparison stated by Recht and Ré.",
+      "definitions": "A finite family assigns a real square matrix with the same finite row and column index type to each family index. Positive semidefiniteness includes symmetry over the reals.",
+      "dependencies": "Mathlib provides the natural numbers, the finite index types, real matrices, and the matrix positive semidefinite predicate.",
+      "hypotheses": "The family size and dimension are strictly positive, the natural sample length is at most the family size, and every matrix is positive semidefinite.",
+      "nonvacuity": "Each admissible pair of sizes supports an identity matrix family, and the premises also allow families of distinct noncommuting matrices.",
+      "quantifiers": "The natural family size, matrix dimension, and sample length are universally quantified together with every matrix family of those sizes.",
+      "scope_and_credit": "The family in the original conjecture is an arbitrary collection of positive semidefinite matrices. Its number and common matrix dimension are independent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is a unique empty function at length zero. At full length an injective function between finite sets of the same size is a permutation.",
+      "clause": "ordered-sampling-spaces",
+      "conclusion": "The two sample spaces implement the two expectation operators on page six of the original paper.",
+      "definitions": "The full finite function set describes ordered samples with repeats allowed. Injectivity requires all different positions to have different family indices.",
+      "dependencies": "Mathlib provides the finite enumeration of functions and the filter for the decidable injectivity predicate under classical reasoning.",
+      "hypotheses": "The sample length bound permits an injective tuple. Both sample spaces keep position order and are indexed by the family size.",
+      "nonvacuity": "For a length at most the family size, taking consecutive family indices gives a without replacement sample.",
+      "quantifiers": "For each valid matrix family and length, the averages range over every function from sample positions to family indices in its respective sample space.",
+      "scope_and_credit": "The paper’s two sampling definitions precede Conjecture Three point One. The displayed definition of sampling without replacement and its normalization give the pairwise distinct ordered tuples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The reversed empty list has identity product. For two draws the quadratic term has the first sampled factor on both ends and the square of the second between them.",
+      "clause": "ordered-product-and-transpose",
+      "conclusion": "Transposing the product reverses its multiplication order and transposes each factor. The resulting expression agrees with the forward and reversed products in the second inequality.",
+      "definitions": "The finite list follows sample positions in increasing order, so reversing it places the first sampled matrix at the right. The left factor of the quadratic product is the transpose of the resulting product.",
+      "dependencies": "Mathlib gives the list enumeration, reversal, ordered list product, matrix transpose, and matrix multiplication used literally in this fragment.",
+      "hypotheses": "All factors are square matrices of one common size. The assumed real positive semidefiniteness makes every factor equal to its transpose.",
+      "nonvacuity": "For noncommuting factors the order of application can change the individual summands, so both the reversal and transpose specify the sampled matrix.",
+      "quantifiers": "The quadratic matrix is defined for each ordered sample, including every sample with repeated indices on the with replacement side.",
+      "scope_and_credit": "This realizes the product order described in Section Two subsection Two and reproduces the two factor expression on page seven of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length zero both coefficients are one. At full length the without replacement coefficient is the reciprocal of the family size factorial.",
+      "clause": "uniform-average-weights",
+      "conclusion": "The matrices to be compared are the uniform mean without replacement and the uniform mean with replacement, with coefficients as printed by Recht and Ré.",
+      "definitions": "The falling factorial counts the injective ordered samples, and the family size raised to the sample length counts all ordered samples. The Lean scalar actions multiply each corresponding sum by the reciprocal of its count.",
+      "dependencies": "Mathlib supplies finite sums of matrices, natural factorial, casts to the reals, division, inversion, and real scalar multiplication of matrices.",
+      "hypotheses": "Positivity of the family size and the length bound make both counts positive. The real factorial ratio is defined using the permitted natural difference.",
+      "nonvacuity": "For example, two draws from two indices yield two distinct tuples and four total tuples, giving different sample weights.",
+      "quantifiers": "Both normalizations are recomputed for every choice of positive family size and every permitted sample length.",
+      "scope_and_credit": "These are the two explicit weights in the sampling averages on page six of the original conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity at length zero has operator norm one in positive dimensions. In dimension one the chosen norm is the absolute value.",
+      "clause": "operator-norm",
+      "conclusion": "The expression compares the two operator norms after forming the matrix means, as in the second formula on page six.",
+      "definitions": "The selected matrix norm is the Euclidean operator norm. On the positive semidefinite averages it measures the maximum of the corresponding quadratic form over unit vectors.",
+      "dependencies": "The Mathlib scope selects the matrix norm induced by the Euclidean norms on the finite dimensional domain and codomain.",
+      "hypotheses": "The dimension is positive, and each summand is a transposed product times the original product. The nonnegative weights preserve positive semidefiniteness.",
+      "nonvacuity": "The equality between the squared operator norm of a product and the norm of its transpose times itself explains the norm used in the two matrix proof.",
+      "quantifiers": "The same norm applies to each resulting real matrix for every common dimension and admissible sample length.",
+      "scope_and_credit": "The use of the Euclidean operator norm is supported by the product and transpose identity in the proof of Proposition Three point Two and the norm discussion on page ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Proposition Three point Two covers the two matrix case. A single sampled factor gives equal means, and the full length remains within the target.",
+      "clause": "comparison-direction",
+      "conclusion": "The norm for sampling without replacement is on the left, and the norm for sampling with replacement is on the right of a nonstrict inequality.",
+      "definitions": "Each side applies the Euclidean operator norm once to the corresponding mean of quadratic products.",
+      "dependencies": "The comparison uses the real order on the matrix norms, with the norm instance selected at the top of this target file.",
+      "hypotheses": "Both means come from the same positive semidefinite matrix family and use the same length, with their respective uniform sample spaces.",
+      "nonvacuity": "With two or more draws the samples with repeats may contribute additional quadratic products, so the comparison retains mathematical content.",
+      "quantifiers": "The inequality is asserted for all dimensions, family sizes, sample lengths, and families admitted by the target premises.",
+      "scope_and_credit": "The comparison is precisely Equation Three point Two. The Lai and Lim refutation covers Equation Three point One, whose summands are the single ordered products.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper is motivated by iterations with positive sample lengths. The manuscript explicitly adopts the empty product convention, adding an identity equality at length zero.",
+      "clause": "empty-sample",
+      "conclusion": "The factorial ratio and the reciprocal of the zeroth power both equal one, so the two sides agree.",
+      "definitions": "Both tuple sets contain the single empty function, and the matrix product of its empty list is the identity. Transposing and multiplying the identity gives the identity again.",
+      "dependencies": "This boundary behavior uses the enumeration of the empty finite function space, the list product identity, and real factorial and power arithmetic.",
+      "hypotheses": "The length bound is automatic at zero, and positivity of the family size ensures the factorial denominator is nonzero.",
+      "nonvacuity": "The empty tuple exists for every family and is injective, so each sum has an actual identity summand.",
+      "quantifiers": "For every positive family size and dimension, the natural length binder includes zero as a possible length.",
+      "scope_and_credit": "The zero length convention preserves the mathematical content of the positive length assertion posed by Recht and Ré.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c3b77c4365cbc509a4e698d06c7aac3cf967e1c39c1babbeb702b8068027c9bc",
+  "repository": "lean4human/L4H-20261211-202305-0BBF-RechtReQuadraticMatrixProductMean",
+  "reviewer_operation": "site-review-lvKXJMcUhvx92FDi74D6ACKxZTfRcr5UEfjCbJ5u5kM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The independent review covers the assumptions and both sampling definitions immediately before the quadratic comparison on page six of the first arXiv version, the factor order on page four, the quadratic expansion in the proof on page seven, and the Euclidean operator norm. The frozen manuscript and Lean preserve the arbitrary matrix family, independent dimension and count, sample length bound, ordered and injective sample spaces, both averaging coefficients, transpose product, and direction of the second inequality. The zero length convention adds only the common identity equality.",
+  "source_digest": "9607f1a818238996863833b587e05206f7d7cbb8b52f18abc184043cdb48654a",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "两种二次乘积平均值的算子范数，分别等于有序乘积作用于单位向量后所得平方欧氏范数的最大期望值。这一比较对应论文所研究的矩阵迭代在两种抽样规则下的最坏情形平方误差。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty sample contributes the identity to both averages. A single draw gives identical averages. At full length, the injective functions are exactly the permutations and the numerator factorial is the factorial of zero.",
+        "correspondence": {
+          "conclusion": "The Euclidean operator norm of the matrix average over distinct ordered samples is at most the Euclidean operator norm of the matrix average over all ordered samples.",
+          "correspondence": "The reversed product of the enumerated list implements the paper’s action order. The injective filter, factorial ratio and reciprocal power implement the two averages, and the local norm scope selects the Euclidean operator norm.",
+          "definitions": "The factor indexed by the first sample entry acts first on a vector. Each sample contributes the transpose of the ordered product times the product. Both sums average uniformly over the ordered sample spaces described on page six.",
+          "hypotheses": "The family consists of real symmetric positive semidefinite square matrices of one common positive size. The positive family size and common matrix size are independent, and the natural sample length is at most the family size.",
+          "reviewer": "site-review-lvKXJMcUhvx92FDi74D6ACKxZTfRcr5UEfjCbJ5u5kM",
+          "scope": "The second displayed inequality is independently stated within the original conjecture. The first inequality and the later stronger bound on the average of squared norms are separately identifiable assertions in the same paper.",
+          "source_statement": "The first arXiv version of Beneath the Valley of the Noncommutative Arithmetic Geometric Mean Inequality states the quadratic comparison as the second assertion of Conjecture Three point One on page six."
+        },
+        "dependencies": "The target imports Mathlib for finite lists and sums, factorials, real matrices, transpose, positive semidefiniteness and the scoped Euclidean operator norm.",
+        "domains": "A finite family is a function from the finite index type of the chosen family size to real square matrices of the separately chosen dimension. Ordered samples are functions on the finite set of sample positions.",
+        "evidence": {
+          "audit_sha256": "9b1df4119d159055e87738276e0c574b2b5500be6c1abc31e0ad6fea36cb49d1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c3b77c4365cbc509a4e698d06c7aac3cf967e1c39c1babbeb702b8068027c9bc"
+        },
+        "nonvacuity": "Positive sizes admit identity and zero matrix families, and the length bound guarantees an injection into the family index set. The universal input also admits noncommuting positive semidefinite families.",
+        "preparer": "site-publication-17c7fd030dd3892cdd050b56ef03aef924b0d303",
+        "reviewer": "site-review-lvKXJMcUhvx92FDi74D6ACKxZTfRcr5UEfjCbJ5u5kM",
+        "source_sha256": "9607f1a818238996863833b587e05206f7d7cbb8b52f18abc184043cdb48654a",
+        "target_digest": "6af8b21b643294161671a0fd6489bee194c14f1dc2994f72642af3e4d7bc087b"
+      },
       "source": {
         "authors": [
           "Benjamin Recht",
@@ -35,7 +59,7 @@
         "revision": "17c7fd030dd3892cdd050b56ef03aef924b0d303",
         "sha256": "9607f1a818238996863833b587e05206f7d7cbb8b52f18abc184043cdb48654a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6af8b21b643294161671a0fd6489bee194c14f1dc2994f72642af3e4d7bc087b"
     }
   }
